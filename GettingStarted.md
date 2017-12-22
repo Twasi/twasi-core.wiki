@@ -129,4 +129,7 @@ The console should log that the build was succeeded. Also, a .jar file should be
 And voilà: our message gets logged at the startup.
 
 Let's also try it in a connected twitch chat:
+
 ![Twitch](https://i.imgur.com/FqoS7qh.png)
+
+Works perfect!
