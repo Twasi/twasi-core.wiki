@@ -91,4 +91,39 @@ So we're getting to the last step: to the plugin.yml.
 Right-click the resources folder and select New -> File. Enter plugin.yml as file name (case sensitive). This is our plugin configuration, in which we will provide some more necessary information about or plugin.
 
 ```yml
+name: just-an-example-plugin
+main: net.twasi.justanexampleplugin.ExamplePlugin
+author: Twasi Team
+description: This is just an example project.
+version: 1.0
 
+# This defines if the onMessage event should be called on incoming messages.
+# You should only use this if you need this. To keep everything running
+# smoothly and fast, please don't block for too long onMessage.
+messageHandler: false
+
+# Call our plugins Command Handler if !hello is executed.
+# You have to register all your plugins commands here
+# if you want to get all messages, please use onMessage.
+# Please only use lowercase.
+commands:
+  - hello
+```
+
+Important is the main value: It has to be [Your package name] + . + [Your class name]. It tells the Twasi core where to find the class that then handles the events. You also need to decide if you need to listen for all incoming messages. And then in order for onCommand to work you have to register all commands you want to use in your plugin - in our case it's just hello.
+
+Now we are ready to build our first .jar and deploy it to the Twasi core. We use the IntelliJ Maven integration for this. In the upper left corner, click the dropdown and select "Edit configurations". Click on the "+" icon and select maven.
+
+![Maven Config](https://i.imgur.com/scj4IuU.png)
+
+Just write "package" in the command line input box, to generate a jar package.
+
+Now let's run the build - apply and close the configuration and click the green "run" button (make sure the created build configuration is selected in the dropdown in the upper left corner).
+
+![Builded](https://i.imgur.com/J9zv8bI.png)
+
+The console should log that the build was succeeded. Also, a .jar file should be created in the target directory. Let's copy that jar file to the "plugins" folder of our twasi-core and run it!
+
+![Console](https://i.imgur.com/EWqQcwN.png)
+
+And voilà: our message gets logged at the startup.
