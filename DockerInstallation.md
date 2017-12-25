@@ -64,9 +64,10 @@ db.createUser({user: "twasi", pwd: "anothers3cur3p4ssw0rd", roles:["readWrite"]}
 ```
 exit with CTRL + C. Now the database is ready. Let's continue with starting twasi-core:
 ```
-sudo docker run -d -p 8010:8000 -v /home/twasi/beta/twasi-core:/data twasi/twasi-core
+sudo docker run -p 8010:8000 -v /home/twasi/beta/twasi-core:/data twasi/twasi-core
 ```
 We will:
-- Run in detached mode
 - Map the host port 8010 to the container port 8000 (API).
 - Map the host volume /home/twasi/beta/twasi-core to the container volume /data (You will install plugins there and manage your plugin.yml)
+
+You should see the same input as when you start your .jar the first time. It will fail because there is no database connection - but a config file is created anyways. Stop the application using CTRL + C (it will time out after 30 seconds anyways). Now a config file should be created in the volume (under /home/twasi/beta/twasi-core/twasi.yml). Edit the database information. TODO: Config file documentation.
