@@ -1,3 +1,4 @@
+# Plugin Lifecycle
 Each TwasiPlugin has several "lifecycle methods" that you can override. They are used for an event-like pattern.
 
 ### onActivate
