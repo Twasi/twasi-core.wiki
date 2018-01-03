@@ -3,3 +3,4 @@
     * [Docker](https://github.com/Twasi/twasi-core/wiki/DockerInstallation)
 * [Plugins](https://github.com/Twasi/twasi-core/wiki/Plugins)
     * [Getting Started](https://github.com/Twasi/twasi-core/wiki/GettingStarted)
+    * [Lifecycle](https://github.com/Twasi/twasi-core/wiki/Lifecycle)
