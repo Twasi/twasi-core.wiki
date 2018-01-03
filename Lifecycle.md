@@ -98,3 +98,25 @@ public void onUninstall(TwasiUninstallEvent e) {
   // The plugin was uninstalled
 }
 ```
+
+### onMessage
+onMessage is called
+- After a message was written in any chat where the plugin is installed
+
+```java
+@Override
+public void onMessage(Message message) {
+  // A message was dispatched
+}
+```
+
+### onCommand
+onCommand is called
+- After a command was written in any chat where the plugin is installed
+
+```java
+@Override
+public void onCommand(Command command) {
+  // A command was executed
+}
+```
