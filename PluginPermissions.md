@@ -53,3 +53,66 @@ The wildcard signals to include all keys that start with commands.all. Therefore
 All moderators should be able to create, update and delete commands. We can also use wildcards here:
 
 ```commands.moderation.*```
+
+This is exactly what the commands plugin does on installation. It adds the keys to the default groups.
+
+## Integrating your own plugin
+Now you now how the permission system works in theory. Let's do a step by step walk trough on how to integrate permissions to your own plugin (we will stick to the commands plugin):
+
+### 1. Write all your permission keys into your plugin.yml.
+This part looks something like this:
+```yml
+permissions:
+  - commands.moderation.add
+  - commands.moderation.edit
+  - commands.moderation.delete
+  - commands.all.list
+  - commands.all.execute
+```
+This is used for twasi-core to determine if all permission keys are valid. It also makes it easier for users since they don't have to search for the correct keys.
+
+### 2. Add default keys onInstall
+If the plugin is installed, we want to add our keys to the default groups. This allows the user to use the plugin with zero-configuration. We want to assign ```commands.moderation``` to all the moderators and ```commands.all``` to the default group. This should look like this in your plugin:
+
+```java
+@Override
+public void onInstall(TwasiPluginInstaller installer) {
+  installer.getDefaultGroup().addKey("commands.all");
+  installer.getModeratorsGroup().addKey("commands.moderation");
+}
+```
+
+### 3. Check if the sender has the permission
+This is easy. Just call ```sender.hasPermission(permissionKey)```
+
+```java
+@Override
+public void onCommand(Command command) {
+  if (command.getName().equalsIgnoreCase("add") && command.getSender().hasPermission("commands.add")) {
+    // Add the command
+  }
+
+  if (command.getName().equalsIgnoreCase("edit") && command.getSender().hasPermission("commands.edit")) {
+    // Edit the command
+  }
+
+  if (command.getName().equalsIgnoreCase("delete") && command.getSender().hasPermission("commands.delete")) {
+    // Delete the command
+  }
+  
+  if (command.getName().equalsIgnoreCase("list") && command.getSender().hasPermission("commands.list")) {
+    // List all commands
+  }
+}
+```
+
+```java
+@Override
+public void onMessage(Message message) {
+  if (message.getSender().hasPermission("commands.execute")) {
+    // Execute the command
+  }
+}
+```
+
+That's it. It won't execute the action if you don't have permission to do so.
