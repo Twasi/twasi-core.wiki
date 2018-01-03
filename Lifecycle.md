@@ -38,3 +38,20 @@ Recommended tasks:
 - Persist data per user (=instance). Close all resources for this instance.
 
 ### onInstall
+onInstall is called
+- After a new user signed up for all default plugins
+- When a plugin gets installed to an instance
+
+Recommended tasks:
+- Prepare the database for the new instance
+- Create default permissions
+
+This event is only called once per installation. The application might restart without calling this event. You should only access the database or anything other that is persistent here.
+
+### onUninstall
+onUninstall is called
+- After a user selects to uninstall a plugin
+
+Recommended tasks:
+- Clean up the database (Maybe the user wants to reinstall the plugin later, so keep important data!)
+- Remove default permissions (if they still exist)
