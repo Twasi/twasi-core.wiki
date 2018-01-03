@@ -4,3 +4,4 @@
 * [Plugins](https://github.com/Twasi/twasi-core/wiki/Plugins)
     * [Getting Started](https://github.com/Twasi/twasi-core/wiki/GettingStarted)
     * [Lifecycle](https://github.com/Twasi/twasi-core/wiki/Lifecycle)
+    * [Permissions](https://github.com/Twasi/twasi-core/wiki/PluginPermissions)
