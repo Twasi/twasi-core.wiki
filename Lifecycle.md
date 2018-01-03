@@ -7,6 +7,7 @@ onActivate is called after:
 
 Recommended tasks:
 - Read/Create (if not exist) config files
+- Open up connections to needed resources
 
 ### onDeactivate
 onDeactivate is called before:
@@ -15,3 +16,25 @@ onDeactivate is called before:
 
 Recommended tasks:
 - Close and free up all resources
+- Persist all data. The application want to shut down.
+
+### onEnable
+onEnable is called 
+- after an instance is started (initial instances will be started at the application start)
+- after an instance is restarted
+- after the plugin is installed onto an instance
+
+Recommended tasks:
+- Prepare for receiving onMessage/onCommand events. You can receive them from now on.
+- Open some resources for the particular instance
+
+### onDisable
+onDisable is called
+- before an instance is shut down (all instances will be shut down before the application does)
+- before an instance is restarted
+- before the plugin is uninstalled onto an instance
+
+Recommended tasks:
+- Persist data per user (=instance). Close all resources for this instance.
+
+### onInstall
