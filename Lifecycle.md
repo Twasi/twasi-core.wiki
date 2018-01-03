@@ -10,6 +10,13 @@ Recommended tasks:
 - Read/Create (if not exist) config files
 - Open up connections to needed resources
 
+```java
+@Override
+public void onActivate() {
+  // The plugin was activated
+}
+```
+
 ### onDeactivate
 onDeactivate is called before:
 - The application is shut down
@@ -18,6 +25,13 @@ onDeactivate is called before:
 Recommended tasks:
 - Close and free up all resources
 - Persist all data. The application want to shut down.
+
+```java
+@Override
+public void onDeactivate() {
+  // The plugin was deactivated
+}
+```
 
 ### onEnable
 onEnable is called 
@@ -29,6 +43,13 @@ Recommended tasks:
 - Prepare for receiving onMessage/onCommand events. You can receive them from now on.
 - Open some resources for the particular instance
 
+```java
+@Override
+public void onEnable(TwasiEnableEvent e) {
+  // The plugin was enabled
+}
+```
+
 ### onDisable
 onDisable is called
 - before an instance is shut down (all instances will be shut down before the application does)
@@ -37,6 +58,13 @@ onDisable is called
 
 Recommended tasks:
 - Persist data per user (=instance). Close all resources for this instance.
+
+```java
+@Override
+public void onDisable(TwasiDisableEvent e) {
+  // The plugin was disabled
+}
+```
 
 ### onInstall
 onInstall is called
@@ -49,6 +77,13 @@ Recommended tasks:
 
 This event is only called once per installation. The application might restart without calling this event. You should only access the database or anything other that is persistent here.
 
+```java
+@Override
+public void onInstall(TwasiInstallEvent e) {
+  // The plugin was installed
+}
+```
+
 ### onUninstall
 onUninstall is called
 - After a user selects to uninstall a plugin
@@ -56,3 +91,10 @@ onUninstall is called
 Recommended tasks:
 - Clean up the database (Maybe the user wants to reinstall the plugin later, so keep important data!)
 - Remove default permissions (if they still exist)
+
+```java
+@Override
+public void onUninstall(TwasiUninstallEvent e) {
+  // The plugin was uninstalled
+}
+```
