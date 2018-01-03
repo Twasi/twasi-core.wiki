@@ -12,7 +12,7 @@ Recommended tasks:
 
 ```java
 @Override
-public void onActivate() {
+public void onActivate(TwasiActivateEvent e) {
   // The plugin was activated
 }
 ```
@@ -28,7 +28,7 @@ Recommended tasks:
 
 ```java
 @Override
-public void onDeactivate() {
+public void onDeactivate(TwasiDeactivateEvent e) {
   // The plugin was deactivated
 }
 ```
@@ -105,7 +105,7 @@ onMessage is called
 
 ```java
 @Override
-public void onMessage(Message message) {
+public void onMessage(TwasiMessageEvent message) {
   // A message was dispatched
 }
 ```
@@ -116,7 +116,7 @@ onCommand is called
 
 ```java
 @Override
-public void onCommand(Command command) {
+public void onCommand(TwasiCommandEvent command) {
   // A command was executed
 }
 ```
