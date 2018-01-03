@@ -71,14 +71,21 @@ permissions:
 ```
 This is used for twasi-core to determine if all permission keys are valid. It also makes it easier for users since they don't have to search for the correct keys.
 
-### 2. Add default keys onInstall
+### 2. Add default keys onInstall / remove onUninstall
 If the plugin is installed, we want to add our keys to the default groups. This allows the user to use the plugin with zero-configuration. We want to assign ```commands.moderation``` to all the moderators and ```commands.all``` to the default group. This should look like this in your plugin:
 
 ```java
 @Override
 public void onInstall(TwasiPluginInstaller installer) {
-  installer.getDefaultGroup().addKey("commands.all");
-  installer.getModeratorsGroup().addKey("commands.moderation");
+  installer.getDefaultGroup().addKey("commands.all.*");
+  installer.getModeratorsGroup().addKey("commands.moderation.*");
+}
+```
+```java
+@Override
+public void onUninstall(TwasiPluginInstaller installer) {
+  installer.getDefaultGroup().removeKey("commands.all.*");
+  installer.getModeratorsGroup().removeKey("Commands.moderation.*");
 }
 ```
 
@@ -88,19 +95,19 @@ This is easy. Just call ```sender.hasPermission(permissionKey)```
 ```java
 @Override
 public void onCommand(Command command) {
-  if (command.getName().equalsIgnoreCase("add") && command.getSender().hasPermission("commands.add")) {
+  if (command.getName().equalsIgnoreCase("add") && command.getSender().hasPermission("commands.moderation.add")) {
     // Add the command
   }
 
-  if (command.getName().equalsIgnoreCase("edit") && command.getSender().hasPermission("commands.edit")) {
+  if (command.getName().equalsIgnoreCase("edit") && command.getSender().hasPermission("commands.moderation.edit")) {
     // Edit the command
   }
 
-  if (command.getName().equalsIgnoreCase("delete") && command.getSender().hasPermission("commands.delete")) {
+  if (command.getName().equalsIgnoreCase("delete") && command.getSender().hasPermission("commands.moderation.delete")) {
     // Delete the command
   }
   
-  if (command.getName().equalsIgnoreCase("list") && command.getSender().hasPermission("commands.list")) {
+  if (command.getName().equalsIgnoreCase("list") && command.getSender().hasPermission("commands.all.list")) {
     // List all commands
   }
 }
@@ -109,7 +116,7 @@ public void onCommand(Command command) {
 ```java
 @Override
 public void onMessage(Message message) {
-  if (message.getSender().hasPermission("commands.execute")) {
+  if (message.getSender().hasPermission("commands.all.execute")) {
     // Execute the command
   }
 }
