@@ -1,6 +1,40 @@
 # Plugin Lifecycle
-Each TwasiPlugin has several "lifecycle methods" that you can override. They are used for an event-like pattern.
+Each Twasi Plugin consist of at least two classes: One class extends TwasiCorePlugin, the other TwasiUserPlugin.
 
+Why is this? Doesn't that makes writing plugins more complicated?
+
+The Problem is the relationship between plugins, twasi-core and users.
+
+1 Twasi Core has several Users
+1 Twasi Core loads several Plugins
+
+Now a Twasi Plugin wants to perform actions on the twasi-core level (e.g. on Startup of Twasi-Core), and on user level (e.g. if a message is written in the chat of the user). This means that you have to specify two classes in the plugin.yml, one per user-level and another by the whole application.
+
+## Differences between TwasiCorePlugin and TwasiUserPlugin:
+- TwasiCorePlugin will only be instantiated one single time (once per application). TwasiUserPlugin will be instantiated once per user.
+
+## What you should do where
+TwasiCorePlugin:
+- Read / Load config
+- Register web handlers
+- Listen to CLI events (CLI TODO)
+
+TwasiUserPlugin:
+- Handle/answer commands
+- Handle/answer incoming messages from twitch
+
+## What is the advantage of this?
+You will need to store variables per user. Let's imagine a simple counter. Everytime a certain command is executed, it should increase a number and then print it out. Now the number should be stored per user. User1 should be able to have his counter at 1337, while User2 has his at 13. TwasiUserPlugin enables us to do this using simple class variables. They won't interfere each other, since there is one instance per user.
+
+## What is important?
+It is important that your TwasiUserPlugin is as light as possible. Because there will be created one TwasiUserPlugin per Plugin per User. If 500 users have 20 plugins installed, this makes a total of 10'000 instances. This is a lot! Please avoid to store anything in the user instance that could be stored globally (e.g. in the TwasiCorePlugin).
+
+Other things to avoid in TwasiUserPlugin:
+- Accessing global config files
+- Storing global config files
+- Have big data cached (saved in class variables), access the database directly.
+
+## Twasi-Core extension (```extends TwasiCorePlugin```)
 ### onActivate
 onActivate is called after:
 - The application is started up
@@ -33,6 +67,7 @@ public void onDeactivate(TwasiDeactivateEvent e) {
 }
 ```
 
+## Twasi-User extension (```extends TwasiUserPlugin```)
 ### onEnable
 onEnable is called 
 - after an instance is started (initial instances will be started at the application start)
