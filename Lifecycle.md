@@ -1,6 +1,12 @@
 # Plugin Lifecycle
-Each Twasi Plugin consist of at least two classes: One class extends TwasiCorePlugin, the other TwasiUserPlugin.
+Each Twasi Plugin consist of at least two classes: One class extends TwasiPluginPlugin, the other TwasiUserPlugin.
 
+## TL;DR
+- The plugin specifies a class that extends TwasiPlugin
+- One TwasiPlugin instance will be created per runtime (single instance)
+- One TwasiUserPlugin instance will be created per User# . Data that is stored per user should go there.
+
+## How to implement
 Why is this? Doesn't that makes writing plugins more complicated?
 
 The Problem is the relationship between plugins, twasi-core and users.
@@ -8,7 +14,14 @@ The Problem is the relationship between plugins, twasi-core and users.
 1 Twasi Core has several Users
 1 Twasi Core loads several Plugins
 
-Now a Twasi Plugin wants to perform actions on the twasi-core level (e.g. on Startup of Twasi-Core), and on user level (e.g. if a message is written in the chat of the user). This means that you have to specify two classes in the plugin.yml, one per user-level and another by the whole application.
+Now a Twasi Plugin wants to perform actions on the twasi-core level (e.g. on Startup of Twasi-Core), and on user level (e.g. if a message is written in the chat of the user). The main class specified in plugin.yml should hereby link to the class that extend TwasiPlugin (TwasiCore-Extension). Then from there, link to your TwasiUserPlugin using
+
+```java
+@Override
+public Class<? extends TwasiUserPlugin> getUserPluginClass() {
+  return myUserPluginName.class;
+}
+```
 
 ## Differences between TwasiCorePlugin and TwasiUserPlugin:
 - TwasiCorePlugin will only be instantiated one single time (once per application). TwasiUserPlugin will be instantiated once per user.
