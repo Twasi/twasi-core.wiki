@@ -4,17 +4,17 @@ Each Twasi Plugin consist of at least two classes: One class extends TwasiPlugin
 ## TL;DR
 - The plugin specifies a class that extends TwasiPlugin
 - One TwasiPlugin instance will be created per runtime (single instance)
-- One TwasiUserPlugin instance will be created per User# . Data that is stored per user should go there.
+- One TwasiUserPlugin instance will be created per User. Data that is stored per user should go there.
 
 ## How to implement
 Why is this? Doesn't that makes writing plugins more complicated?
 
-The Problem is the relationship between plugins, twasi-core and users.
+The problem is the relationship between plugins, twasi-core and users.
 
-1 Twasi Core has several Users
-1 Twasi Core loads several Plugins
+1 Twasi-Core has several Users
+1 Twasi-Core loads several Plugins
 
-Now a Twasi Plugin wants to perform actions on the twasi-core level (e.g. on Startup of Twasi-Core), and on user level (e.g. if a message is written in the chat of the user). The main class specified in plugin.yml should hereby link to the class that extend TwasiPlugin (TwasiCore-Extension). Then from there, link to your TwasiUserPlugin using
+Now a Twasi plugin wants to perform actions on the twasi-core level (e.g. on startup of Twasi-Core), and on user level (e.g. if a message is written in the chat of the user). The main class specified in plugin.yml should hereby link to the class that extends TwasiPlugin (TwasiCore-Extension). Then from there, link to your TwasiUserPlugin using
 
 ```java
 @Override
