@@ -6,5 +6,6 @@
     * [Lifecycle](https://github.com/Twasi/twasi-core/wiki/Lifecycle)
     * [Permissions](https://github.com/Twasi/twasi-core/wiki/PluginPermissions)
     * [Plugin.yml](https://github.com/Twasi/twasi-core/wiki/Plugin.yml)
+    * [Translations](https://github.com/Twasi/twasi-core/wiki/Plugins_Translation)
 * [Technical Documentation](https://github.com/Twasi/twasi-core/wiki/TechnicalDocumentation)
     * [Authentication](https://github.com/Twasi/twasi-core/wiki/Authentication)
