@@ -4,6 +4,16 @@
 * [Plugins](https://github.com/Twasi/twasi-core/wiki/Plugins)
     * [Getting Started](https://github.com/Twasi/twasi-core/wiki/GettingStarted)
     * [Lifecycle](https://github.com/Twasi/twasi-core/wiki/Lifecycle)
+      * TwasiPlugin Events
+        * [TwasiActivateEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiPlugin_TwasiActivateEvent)
+        * [TwasiDeactivateEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiPlugin_TwasiDeactivateEvent)
+      * TwasiUserPlugin Events
+        * [TwasiInstallEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiInstallEvent)
+        * [TwasiUninstallEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiUninstallEvent)
+        * [TwasiEnableEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiEnableEvent)
+        * [TwasiDisableEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiDisableEvent)
+        * [TwasiCommandEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiCommandEvent)
+        * [TwasiMessageEvent](https://github.com/Twasi/twasi-core/wiki/Lifecycle_TwasiUserPlugin_TwasiMessageEvent)
     * [Permissions](https://github.com/Twasi/twasi-core/wiki/PluginPermissions)
     * [Plugin.yml](https://github.com/Twasi/twasi-core/wiki/Plugin.yml)
     * [Translations](https://github.com/Twasi/twasi-core/wiki/Plugins_Translation)
