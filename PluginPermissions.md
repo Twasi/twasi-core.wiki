@@ -57,7 +57,7 @@ All moderators should be able to create, update and delete commands. We can also
 This is exactly what the commands plugin does on installation. It adds the keys to the default groups.
 
 ## Integrating your own plugin
-Now you now how the permission system works in theory. Let's do a step by step walk trough on how to integrate permissions to your own plugin (we will stick to the commands plugin):
+Now you know how the permission system works in theory. Let's do a step by step walk trough on how to integrate permissions to your own plugin (we will stick to the commands plugin):
 
 ### 1. Write all your permission keys into your plugin.yml.
 This part looks something like this:
@@ -76,9 +76,9 @@ If the plugin is installed, we want to add our keys to the default groups. This 
 
 ```java
 @Override
-public void onInstall(TwasiPluginInstaller installer) {
-  installer.getDefaultGroup().addKey("commands.all.*");
-  installer.getModeratorsGroup().addKey("commands.moderation.*");
+public void onInstall(TwasiInstallEvent e) {
+  e.getDefaultGroup().addKey("commands.all.*");
+  e.getModeratorsGroup().addKey("commands.moderation.*");
 }
 ```
 ```java
@@ -94,7 +94,8 @@ This is easy. Just call ```sender.hasPermission(permissionKey)```
 
 ```java
 @Override
-public void onCommand(Command command) {
+public void onCommand(TwasiCommandEvent e) {
+  Command command = e.getCommand();
   if (command.getName().equalsIgnoreCase("add") && command.getSender().hasPermission("commands.moderation.add")) {
     // Add the command
   }
@@ -115,7 +116,8 @@ public void onCommand(Command command) {
 
 ```java
 @Override
-public void onMessage(Message message) {
+public void onMessage(TwasiMessageEvent e) {
+  Message message = e.getMessage();
   if (message.getSender().hasPermission("commands.all.execute")) {
     // Execute the command
   }
