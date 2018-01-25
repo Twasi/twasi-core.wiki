@@ -13,3 +13,7 @@ Damit dein Plugin in unserer Infrastruktur ohne Probleme funktioniert muss dein 
 
 ## Permissions
 - Das integrierte Permissionsystem wird verwendet.
+
+## Übersetzungen
+- Das Übersetzungssystem wird für alle Texte verwendet, die im Twitch-Chat ausgegeben werden.
+- Übersetzungen sind mindestens in Deutsch oder Englisch vorhanden.
