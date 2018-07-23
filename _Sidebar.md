@@ -12,3 +12,4 @@
     * [Variables](https://github.com/Twasi/twasi-core/wiki/Plugins_Variables)
 * [Technical Documentation](https://github.com/Twasi/twasi-core/wiki/TechnicalDocumentation)
     * [Authentication](https://github.com/Twasi/twasi-core/wiki/Authentication)
+    * [Connector](https://github.com/Twasi/twasi-core/wiki/Connector)
